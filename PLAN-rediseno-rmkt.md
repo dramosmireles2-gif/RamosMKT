@@ -37,7 +37,7 @@ Contexto para quien ejecute este plan: el sitio es HTML/CSS/JS estático (sin fr
 | Industria | Precio | Dominio | Entrega |
 | --- | --- | --- | --- |
 | Restaurantes | Desde $2,500 MXN | RMKT (incluido) | 2–3 semanas |
-| Boutiques | Desde $2,500 MXN | RMKT (incluido) | 3–4 semanas |
+| Boutiques | Desde $4,500 MXN (catálogo en línea, igual que tienda básica; David, 14 dic 2026) | RMKT (incluido) | 3–4 semanas |
 | Clínicas | Desde $2,500 MXN | RMKT (incluido) | 3–4 semanas |
 | Gimnasios | Desde $2,500 MXN | RMKT (incluido) | 3–4 semanas |
 | Iglesias | Por ofrenda (monto variable) | La iglesia | 3–4 semanas |
