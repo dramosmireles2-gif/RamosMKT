@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Linaje Escogido · Vista previa del nuevo sitio</title>
+<link rel="icon" href="logo-oscuro.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1A1A1A}a:hover{color:#5A544C}
+.le-links{display:flex}.le-menu{display:none}.le-barra{display:none}
+.le-scroll{scrollbar-width:thin}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #1A1A1A;outline-offset:3px}
+@media (max-width:820px){.le-cap{font-size:0 !important}.le-links{display:none}.le-menu{display:inline-flex}.le-barra{display:flex}.le-hero-h1{font-size:64px !important}.le-sec-h2{font-size:48px !important}.le-rot{font-size:50px !important}.le-gal{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:130px !important}}
+@media (prefers-reduced-motion:no-preference){
+.le-ticket{animation:le-drop .9s 1.1s cubic-bezier(.2,.7,.2,1) both}
+.le-w{display:inline-block;animation:le-up .8s cubic-bezier(.2,.7,.2,1) both}
+.le-kb{animation:le-kb 22s ease-in-out infinite alternate}
+.le-bar{animation:le-grow 1s .9s cubic-bezier(.6,0,.2,1) both}
+.le-marca{animation:le-marca 2.4s .2s ease-out both}
+@keyframes le-drop{from{transform:translateY(-24px) rotate(-2deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes le-up{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+@keyframes le-kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.1) translate(-2%,-1.5%)}}
+@keyframes le-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes le-marca{from{opacity:0;transform:scale(.92) rotate(-4deg)}to{opacity:.07;transform:none}}}
+</style>
+
+</head>
+<body>
+<div style="background:#1A1A1A;color:#ECECEA;font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.4;padding:10px 20px;text-align:center">Vista previa del nuevo sitio de Linaje Escogido. Los textos entre [corchetes] y los espacios para fotos se llenan con el material de la iglesia.</div>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family:'DM Sans',sans-serif;color:#1A1A1A;background-color:{{p.crema}};background-image:radial-gradient(rgba(26,26,26,.055) 1px, transparent 1.2px);background-size:5px 5px;font-size:17px;line-height:1.55">
+
+<header style="position:sticky;top:0;z-index:20;background:rgba({{p.rgb}},.96);border-bottom:1px solid {{p.borde}}">
+<nav aria-label="Principal" style="max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+<a href="#inicio" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+<img src="logo-oscuro.png" alt="" style="width:26px;height:34px;object-fit:contain">
+<span style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.5px;line-height:1">Linaje Escogido</span>
+</a>
+<div class="le-links" style="gap:26px;align-items:center;font-size:15px;font-weight:500">
+<a href="#horarios" style="text-decoration:none">Horarios</a>
+<a href="#primera-visita" style="text-decoration:none">Primera vez</a>
+<a href="#serie" style="text-decoration:none">Serie</a>
+<a href="#grupos" style="text-decoration:none">Grupos</a>
+<a href="#eventos" style="text-decoration:none">Eventos</a>
+<a href="#oracion" style="text-decoration:none">Oración</a>
+<a href="#ubicacion" style="text-decoration:none">Ubicación</a>
+<a href="#primera-visita" style="text-decoration:none;background:#1A1A1A;color:{{p.crema}};padding:11px 18px;border-radius:999px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Avísanos que vienes</a>
+</div>
+<button class="le-menu" type="button" onClick="{{toggleMenu}}" aria-label="Abrir menú" aria-expanded="{{menuOpen}}" style="width:44px;height:44px;align-items:center;justify-content:center;border:1.5px solid #1A1A1A;background:transparent;border-radius:10px;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+</button>
+</nav>
+<sc-if value="{{menuOpen}}" hint-placeholder-val="{{false}}">
+<div style="border-top:1px solid {{p.borde}};padding:8px 24px 20px;display:flex;flex-direction:column;font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1.2">
+<a href="#horarios" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Horarios</a>
+<a href="#primera-visita" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">¿Primera vez?</a>
+<a href="#grupos" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Grupos: jóvenes, niños…</a>
+<a href="#serie" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Serie actual</a>
+<a href="#creemos" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Lo que creemos</a>
+<a href="#servir" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Sirve con nosotros</a>
+<a href="#eventos" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Eventos</a>
+<a href="#alpha" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Alpha</a>
+<a href="#oracion" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Oración</a>
+<a href="#ubicacion" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Cómo llegar</a>
+<a href="#ofrenda" onClick="{{closeMenu}}" style="text-decoration:none;padding:6px 0">Ofrenda</a>
+</div>
+</sc-if>
+</header>
+
+<section id="inicio" style="position:relative;min-height:640px;display:flex;align-items:flex-end;overflow:hidden;background:{{p.d4}}">
+<div data-picture-slot class="le-kb le-cap" style="position:absolute;inset:0;filter:grayscale(1) contrast(1.08);transform-origin:60% 40%;background:{{p.d6}};color:{{p.borde}};display:flex;align-items:flex-start;justify-content:flex-end;padding:90px 28px;box-sizing:border-box;font-size:14px">Foto real: la congregación en el culto del domingo</div>
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,26,26,.15) 0%,rgba(26,26,26,.55) 45%,rgba(26,26,26,.94) 100%)"></div>
+<img src="logo-claro.png" alt="" aria-hidden="true" class="le-marca" style="position:absolute;right:-60px;top:40px;width:420px;height:560px;object-fit:contain;opacity:.07">
+<div style="position:relative;max-width:1200px;width:100%;margin:0 auto;padding:120px 24px 56px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:36px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 460px;color:{{p.crema}};display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:17px;color:{{p.suave}}">Iglesia Linaje Escogido · Col. La Presa, Reynosa</p>
+<h1 class="le-hero-h1" aria-label="¡Tenemos un lugar para ti!" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:104px;line-height:.9;letter-spacing:.5px">
+<span aria-hidden="true" style="display:block;overflow:hidden;padding-bottom:4px"><span class="le-w" style="animation-delay:.15s">¡Tenemos</span> <span class="le-w" style="animation-delay:.3s">un</span> <span class="le-w" style="animation-delay:.45s">lugar</span></span>
+<span aria-hidden="true" class="le-w le-rot" style="display:grid;overflow:hidden;white-space:nowrap;animation-delay:.6s;padding-bottom:4px">
+<sc-for list="{{frases}}" as="f" hint-placeholder-count="1"><span style="grid-area:1 / 1;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .45s;transform:translateY({{f.y}});opacity:{{f.o}}">{{f.t}}</span></sc-for>
+</span>
+<span aria-hidden="true" class="le-bar" style="display:block;width:120px;height:8px;margin-top:14px;transform-origin:left;background:{{acentoVivo}}"></span>
+</h1>
+<p style="margin:0;font-size:19px;max-width:520px;color:{{p.crema}}">Una iglesia funcional, apasionada y sensible al Espíritu Santo. Ven como estás; te recibimos en la puerta.</p>
+</div>
+<div class="le-ticket" style="flex:0 1 380px;background:{{p.crema}};border-top:8px solid {{acento}};border-radius:14px;padding:22px 24px 20px;box-sizing:border-box;box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed {{p.borde}};padding-bottom:14px">
+<div>
+<p style="margin:0;font-size:14px;color:{{p.texto2}}">Próximo servicio</p>
+<p style="margin:2px 0 0;font-family:'Bebas Neue',sans-serif;font-size:58px;line-height:.9">{{prox.dia}}</p>
+<p style="margin:4px 0 0;font-size:16px">{{prox.titulo}}</p>
+<p style="margin:6px 0 0;font-size:14px;font-weight:700;color:{{acento}}">{{cuenta}}</p>
+</div>
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:1">{{prox.hora}}</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<a href="#primera-visita" style="text-decoration:none;background:#1A1A1A;color:{{p.crema}};border-radius:10px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5EFE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>
+Avísanos que vienes</a>
+<a href="#ubicacion" style="text-decoration:none;border:1.5px solid #1A1A1A;border-radius:10px;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:500">Cómo llegar · Ávila Camacho #130</a>
+</div>
+<p style="margin:0;font-size:13px;color:{{p.texto2}}">Horario de ejemplo: se toma del panel.</p>
+</div>
+</div>
+</section>
+
+<section id="horarios" style="max-width:1200px;margin:0 auto;padding:88px 24px 40px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Cuándo nos reunimos</h2>
+<p style="margin:0;font-size:15px;color:{{p.texto2}}">Ávila Camacho #130, Col. La Presa · <a href="#ubicacion">Cómo llegar</a></p>
+</div>
+<div role="tablist" aria-label="Días" class="le-scroll" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
+<sc-for list="{{dias}}" as="d" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{d.sel}}" onClick="{{d.pick}}" style="min-height:48px;padding:0 22px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid #1A1A1A;background:{{d.bg}};color:{{d.fg}}">{{d.dia}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch;background:#1A1A1A;color:{{p.crema}};border-radius:14px;padding:30px 32px">
+<div style="flex:1 1 260px">
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:88px;line-height:.85">{{sel.hora}}</p>
+<p style="margin:10px 0 0;font-size:20px;font-weight:700">{{sel.titulo}}</p>
+</div>
+<div style="flex:2 1 360px;display:flex;flex-direction:column;gap:10px;justify-content:center;font-size:17px;color:{{p.suave}}">
+<p style="margin:0">{{sel.desc}}</p>
+<p style="margin:0;color:{{p.borde}};font-size:14px">Ejemplo. Los horarios reales se editan en el panel y también quedan escritos en la página, para que nunca salga "Cargando…".</p>
+</div>
+</div>
+</section>
+
+<section id="primera-visita" style="max-width:1200px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:640px">
+<p style="margin:0;font-weight:700;font-size:15px;color:{{acento}};letter-spacing:.3px">TU PRIMERA VISITA</p>
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">¿Primera vez en Linaje?</h2>
+<p style="margin:0;font-size:18px">Si llegaste por el cartel con QR, estás en el lugar correcto. Llénalo en un minuto y alguien te va a estar esperando en la entrada.</p>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<div style="flex:1 1 420px;background:{{p.papel2}};border:1px solid {{p.borde}};border-top:8px solid {{acento}};border-radius:16px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;box-shadow:0 14px 32px rgba(26,26,26,.10)">
+<sc-if value="{{pvListo}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:52px;line-height:.9">¡Te esperamos!</p>
+<p style="margin:0;font-size:18px">{{pvResumen}}</p>
+<p style="margin:0;color:{{p.texto2}}">Un día antes te escribimos por WhatsApp con la dirección y el nombre de quien te va a recibir.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a href="#ubicacion" style="text-decoration:none;background:#1A1A1A;color:{{p.crema}};border-radius:10px;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;font-weight:700">Ver cómo llegar</a><button type="button" onClick="{{pvReset}}" style="min-height:48px;padding:0 18px;border:1.5px solid #1A1A1A;border-radius:10px;background:transparent;font:inherit;font-weight:700;cursor:pointer">Registrar a alguien más</button></div>
+</div>
+</sc-if>
+<sc-if value="{{pvForm}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{pvEnviar}}" style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px">Tu nombre<input type="text" required autocomplete="name" style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.papel}}"></label>
+<label style="flex:1 1 200px;display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px">WhatsApp<input type="tel" required autocomplete="tel" placeholder="899 000 0000" style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.papel}}"></label>
+</div>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><legend style="font-weight:500;font-size:15px;margin-bottom:8px;padding:0">¿Cuándo vienes?</legend>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{pvCuandoOps}}" as="c" hint-placeholder-count="3"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;background:{{c.bg}};color:{{c.fg}};border:1.5px solid {{c.bd}}">{{c.t}}</button></sc-for></div></fieldset>
+<fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px"><legend style="font-weight:500;font-size:15px;margin-bottom:8px;padding:0">¿Con quién vienes?</legend>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{pvConOps}}" as="c" hint-placeholder-count="4"><button type="button" aria-pressed="{{c.sel}}" onClick="{{c.pick}}" style="min-height:44px;padding:0 16px;border-radius:999px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap;background:{{c.bg}};color:{{c.fg}};border:1.5px solid {{c.bd}}">{{c.t}}</button></sc-for></div>
+<sc-if value="{{pvNinos}}" hint-placeholder-val="{{false}}"><p style="margin:4px 0 0;background:{{tinte}};border-radius:10px;padding:10px 14px;font-size:15px">Les apartamos lugar en el salón de niños y alguien te acompaña a registrarlos al llegar.</p></sc-if></fieldset>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px">¿Cómo nos conociste?<select style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.papel}};padding:0 12px"><option>Alguien me invitó</option><option>Instagram o Facebook</option><option>Vi el cartel con QR</option><option>Pasé por fuera</option><option>Google</option></select></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" checked style="width:22px;height:22px;margin:0;flex:none;accent-color:#1A1A1A">Quiero que alguien me reciba en la entrada</label>
+<p style="margin:0;font-size:13.5px;color:{{p.texto2}}">Usamos tus datos solo para recibirte y escribirte sobre tu visita. <a href="#aviso">Aviso de privacidad</a></p>
+<button type="submit" style="min-height:54px;border:0;border-radius:10px;background:#1A1A1A;color:{{p.crema}};font:inherit;font-weight:700;font-size:17px;cursor:pointer">Avísanos que vienes</button>
+<a href="https://wa.me/?text=Hola%2C%20es%20mi%20primera%20vez%20y%20quiero%20visitarlos" style="align-self:center;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center">Prefiero escribir por WhatsApp</a>
+</form>
+</sc-if>
+</div>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:28px">
+<div style="background:#1A1A1A;color:{{p.crema}};border-radius:16px;padding:26px 28px;display:flex;flex-direction:column;gap:18px">
+<h3 style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:38px;line-height:1">Así es tu primer domingo</h3>
+<sc-for list="{{pasosVisita}}" as="v" hint-placeholder-count="3"><div style="display:flex;gap:16px;align-items:flex-start"><span style="flex:none;width:40px;height:40px;border-radius:50%;background:{{acentoVivo}};color:{{playFg}};font-family:'Bebas Neue',sans-serif;font-size:24px;display:flex;align-items:center;justify-content:center">{{v.n}}</span><div><p style="margin:0;font-weight:700;font-size:17px">{{v.t}}</p><p style="margin:2px 0 0;color:{{p.suave}};font-size:15.5px">{{v.d}}</p></div></div></sc-for>
+</div>
+<div style="display:flex;flex-direction:column;border-top:2px solid #1A1A1A">
+<sc-for list="{{faqs}}" as="f" hint-placeholder-count="4">
+<div style="border-bottom:1px solid {{p.borde}}">
+<button type="button" onClick="{{f.toggle}}" aria-expanded="{{f.open}}" style="width:100%;min-height:64px;background:transparent;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px;font:inherit;font-size:19px;font-weight:700;text-align:left;cursor:pointer;color:#1A1A1A;padding:12px 0">{{f.q}}<span aria-hidden="true" style="font-size:26px;font-weight:400">{{f.signo}}</span></button>
+<sc-if value="{{f.open}}" hint-placeholder-val="{{false}}"><p style="margin:0 0 18px;max-width:620px;color:{{p.d1}}">{{f.a}}</p></sc-if>
+</div>
+</sc-for>
+</div>
+
+<p style="margin:-14px 0 0;font-size:14px;color:{{p.texto2}}">Respuestas por confirmar con los pastores.</p>
+</div>
+</div>
+</section>
+
+<section aria-label="De dónde viene nuestro nombre" style="background:{{tinte}};border-top:1px solid {{p.borde}};border-bottom:1px solid {{p.borde}}">
+<div style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;gap:28px;align-items:center">
+<p style="margin:0;flex:0 1 260px;font-family:'Bebas Neue',sans-serif;font-size:30px;line-height:1;color:{{acento}}">De aquí viene nuestro nombre</p>
+<blockquote style="margin:0;flex:1 1 520px;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:46px;line-height:1">"Mas vosotros sois linaje escogido, real sacerdocio, gente santa, pueblo adquirido."</p>
+<footer style="font-size:15px;color:{{p.d1}}">1 Pedro 2:9 · Reina-Valera 1909. Cada semana el pastor puede cambiar este versículo desde el panel.</footer>
+</blockquote>
+</div>
+</section>
+
+<section id="creemos" style="max-width:1200px;margin:0 auto;padding:80px 24px 72px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Lo que creemos</h2>
+<p style="margin:0;font-size:14px;color:{{p.texto2}}">Texto de ejemplo · por confirmar con los pastores</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:1px;background:{{p.borde}};border:1px solid {{p.borde}};border-radius:16px;overflow:hidden">
+<sc-for list="{{creencias}}" as="c" hint-placeholder-count="6"><div style="background:{{p.crema}};padding:24px 24px 26px;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:{{acento}}">{{c.n}}</span><p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:.95">{{c.t}}</p><p style="margin:0;font-size:15.5px;color:{{p.d1}}">{{c.d}}</p></div></sc-for>
+</div>
+</section>
+<section id="pastores" style="background:#1A1A1A;color:{{p.crema}}">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:44px;align-items:center">
+<div data-picture-slot style="flex:1 1 420px;aspect-ratio:4 / 3;filter:grayscale(1) contrast(1.08);background:{{p.d2}};border-radius:14px;color:{{p.borde}};display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center;padding:20px;box-sizing:border-box">Foto de los pastores sin texto encima (pedir el original)</div>
+<div style="flex:1 1 380px;display:flex;flex-direction:column;gap:18px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Nuestros pastores</h2>
+<p style="margin:0;font-size:19px;color:{{p.suave}}">[Mensaje corto de los pastores, en sus palabras: dos o tres líneas para quien nos visita por primera vez.]</p>
+<div style="display:flex;flex-wrap:wrap;gap:28px;border-top:1px solid {{p.d5}};padding-top:18px">
+<div><p style="margin:0;font-weight:700">Pr. Hebert A. Gaytan Olvera</p><p style="margin:0;color:{{p.borde}};font-size:15px">Pastor general</p></div>
+<div><p style="margin:0;font-weight:700">Pra. Luisa Rangel Segovia</p><p style="margin:0;color:{{p.borde}};font-size:15px">Pastora general</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="grupos" style="max-width:1200px;margin:0 auto;padding:88px 24px 32px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Encuentra tu grupo</h2>
+<p style="margin:0;font-size:14px;color:{{p.texto2}}">Grupos de ejemplo · confirmar cuáles tiene la iglesia</p>
+</div>
+<div role="tablist" aria-label="Grupos" class="le-scroll" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px">
+<sc-for list="{{grupos}}" as="g" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{g.sel}}" onClick="{{g.pick}}" style="min-height:48px;padding:0 20px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid {{g.bd}};background:{{g.bg}};color:{{g.fg}}">{{g.nombre}}</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-radius:16px;overflow:hidden;background:{{acento}};color:{{p.crema}}">
+<div data-picture-slot style="flex:1 1 420px;min-height:320px;filter:grayscale(1) contrast(1.08);background:rgba(26,26,26,.35);color:{{p.crema}};display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center;padding:20px;box-sizing:border-box">Foto real del grupo reunido</div>
+<div style="flex:1 1 420px;padding:34px 36px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:15px;opacity:.9">{{gsel.para}}</p>
+<h3 style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:64px;line-height:.9">{{gsel.nombre}}</h3>
+<p style="margin:0;font-size:18px">{{gsel.desc}}</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px 28px;border-top:1px solid rgba({{p.rgb}},.35);padding-top:14px;font-size:16px">
+<p style="margin:0"><strong>Cuándo:</strong> {{gsel.cuando}}</p>
+<p style="margin:0"><strong>Dónde:</strong> {{gsel.donde}}</p>
+</div>
+<a href="{{gsel.wa}}" style="align-self:flex-start;text-decoration:none;background:{{p.crema}};color:#1A1A1A;border-radius:10px;min-height:50px;padding:0 20px;display:inline-flex;align-items:center;font-weight:700">{{gsel.cta}}</a>
+</div>
+</div>
+</section>
+<section id="servir" style="max-width:1200px;margin:0 auto;padding:56px 24px 32px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:620px"><h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Sirve con nosotros</h2><p style="margin:0;font-size:18px">Si ya te sientes en casa, hay un lugar para que uses lo que sabes hacer. No necesitas experiencia: te enseñamos.</p></div>
+<p style="margin:0;font-size:14px;color:{{p.texto2}}">Equipos de ejemplo · confirmar cuáles tiene la iglesia</p>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px">
+<sc-for list="{{equipos}}" as="q" hint-placeholder-count="6"><div style="background:{{p.papel}};border:1px solid {{p.borde}};border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px"><p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:32px;line-height:1">{{q.t}}</p><p style="margin:0;font-size:15.5px;color:{{p.d1}};flex:1">{{q.d}}</p><a href="{{q.wa}}" style="align-self:flex-start;font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;border-bottom:2px solid {{acento}}">Quiero servir aquí</a></div></sc-for>
+</div>
+</section>
+
+<section id="serie" style="max-width:1200px;margin:0 auto;padding:64px 24px 24px;display:flex;flex-wrap:wrap;gap:36px;align-items:stretch">
+<div data-picture-slot style="flex:1 1 340px;aspect-ratio:4 / 5;max-width:460px;border-radius:16px;overflow:hidden;background:{{p.d2}};color:{{p.borde}};display:flex;align-items:flex-end;padding:18px;box-sizing:border-box;font-size:13px">Portada real de la serie (la misma que publican en Instagram)</div>
+<div style="flex:1.3 1 420px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-weight:700;font-size:15px;color:{{acento}};letter-spacing:.3px">SERIE ACTUAL · DOMINGOS DE DICIEMBRE</p>
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">[Nombre de la serie]</h2>
+<p style="margin:0;font-size:18px;max-width:560px">[Una o dos líneas de qué trata la serie.] No necesitas haber venido a las anteriores: cada domingo se entiende solo.</p>
+<ol style="list-style:none;margin:6px 0 0;padding:0;border-top:2px solid #1A1A1A">
+<sc-for list="{{semanas}}" as="w" hint-placeholder-count="4"><li style="display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid {{p.borde}};opacity:{{w.op}}"><span style="font-family:'Bebas Neue',sans-serif;font-size:26px;width:96px;flex:none">{{w.fecha}}</span><span style="flex:1;font-weight:700">{{w.tema}}</span><span style="font-size:13.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:{{w.bg}};color:{{w.fg}};white-space:nowrap">{{w.tag}}</span></li></sc-for>
+</ol>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:6px"><a href="#primera-visita" style="text-decoration:none;background:#1A1A1A;color:{{p.crema}};border-radius:10px;min-height:50px;padding:0 20px;display:inline-flex;align-items:center;font-weight:700">Ven este domingo</a><a href="https://www.instagram.com/linajeescogido.mx/" style="min-height:50px;display:inline-flex;align-items:center;font-weight:700">Ver la serie en Instagram</a></div>
+<p style="margin:0;font-size:14px;color:{{p.texto2}}">Ejemplo. La serie, sus temas y la portada se cambian desde el panel; no se graban los servicios, así que aquí no hay video.</p>
+</div>
+</section>
+
+<section id="eventos" style="max-width:1200px;margin:0 auto;padding:80px 24px 40px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Lo que viene</h2>
+<p style="margin:0;font-size:14px;color:{{p.texto2}}">Eventos de ejemplo · desliza</p>
+</div>
+<div class="le-scroll" style="display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px">
+<article style="flex:0 0 320px;scroll-snap-align:start;background:{{p.papel}};border:1px solid {{p.borde}};border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:{{p.borde2}};color:{{p.texto2}};display:flex;align-items:center;justify-content:center;font-size:13px">Flyer o foto del evento</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1">
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:22px;color:{{acento}}">Sáb 20 dic · 7:00 PM</p>
+<h3 style="margin:0;font-size:21px;line-height:1.25">Cena de Navidad de la iglesia</h3>
+<p style="margin:0;font-size:15.5px;color:{{p.d1}};flex:1">Trae un platillo para compartir. Habrá espacio para niños.</p>
+<a href="https://wa.me/?text=Hola%2C%20me%20interesa%20la%20Cena%20de%20Navidad" style="margin-top:6px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid #1A1A1A;align-self:flex-start">Me interesa, avísenme</a>
+</div>
+</article>
+<article style="flex:0 0 320px;scroll-snap-align:start;background:{{p.papel}};border:1px solid {{p.borde}};border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:{{p.foto}};color:{{p.texto2}};display:flex;align-items:center;justify-content:center;font-size:13px">Flyer o foto del evento</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1">
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:22px;color:{{acento}}">Dom 4 ene · después del servicio</p>
+<h3 style="margin:0;font-size:21px;line-height:1.25">Bautizos</h3>
+<p style="margin:0;font-size:15.5px;color:{{p.d1}};flex:1">Si quieres bautizarte, apúntate antes del 28 de diciembre.</p>
+<a href="https://wa.me/?text=Hola%2C%20quiero%20informes%20para%20bautizarme" style="margin-top:6px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid #1A1A1A;align-self:flex-start">Quiero bautizarme</a>
+</div>
+</article>
+<article style="flex:0 0 320px;scroll-snap-align:start;background:#1A1A1A;color:{{p.crema}};border-radius:14px;overflow:hidden;display:flex;flex-direction:column">
+<div data-picture-slot style="width:100%;aspect-ratio:4 / 3;background:{{p.d2}};color:{{p.borde}};display:flex;align-items:center;justify-content:center;font-size:13px">Foto real de una sesión de Alpha</div>
+<div style="padding:18px 20px;display:flex;flex-direction:column;gap:8px;flex:1">
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:22px;color:#F08A8C">Alpha · [día] 7:30 PM · inicia [fecha]</p>
+<h3 style="margin:0;font-size:21px;line-height:1.25">Nueva generación de Alpha</h3>
+<p style="margin:0;font-size:15.5px;color:{{p.suave}};flex:1">Preguntas sobre la fe, con cena y sin presión.</p>
+<a href="#alpha" style="margin-top:6px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid {{p.crema}};align-self:flex-start;color:{{p.crema}}">Apartar mi lugar</a>
+</div>
+</article>
+</div>
+</section>
+
+<section style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;gap:24px">
+
+<div id="alpha" style="flex:1 1 380px;background:#FFFFFF;border:1px solid {{p.borde}};border-top:10px solid #D7262C;border-radius:16px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><div data-picture-slot="contain" style="width:120px;height:48px;background:#F7E1E1;color:#8E1B1F;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center">Logo oficial de Alpha</div><p style="margin:0;font-size:13px;color:{{p.texto2}};text-align:right;max-width:220px">Programa externo: usa el rojo y el logo de Alpha según su guía de marca</p></div>
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:60px;line-height:.9">Alpha: pregunta lo que quieras</h2>
+<p style="margin:0">Sesiones para explorar la fe cristiana en un ambiente abierto. <a href="https://pruebaalpha.org/home/">Qué es Alpha</a></p>
+<sc-if value="{{alphaListo}}" hint-placeholder-val="{{false}}">
+<div role="status" style="background:#1A1A1A;color:{{p.crema}};border-radius:12px;padding:22px"><p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1">Ya tienes tu lugar</p><p style="margin:6px 0 0">Te escribimos por WhatsApp con la fecha de inicio. <button type="button" onClick="{{resetAlpha}}" style="background:none;border:0;color:{{p.crema}};text-decoration:underline;font:inherit;cursor:pointer;padding:0">Registrar a alguien más</button></p></div>
+</sc-if>
+<sc-if value="{{alphaForm}}" hint-placeholder-val="{{true}}">
+<form onSubmit="{{enviarAlpha}}" style="display:flex;flex-direction:column;gap:12px">
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px">Tu nombre<input type="text" required autocomplete="name" style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.papel2}}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px">WhatsApp<input type="tel" required autocomplete="tel" placeholder="899 000 0000" style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.papel2}}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px">¿Qué horario te queda?<select style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 12px;font:inherit;background:{{p.papel2}}"><option>Entre semana, en la noche</option><option>Sábado</option><option>Me da igual</option></select></label>
+<p style="margin:0;font-size:13.5px;color:{{p.texto2}}">Usamos tus datos solo para contactarte sobre Alpha. <a href="#aviso">Aviso de privacidad</a></p>
+<button type="submit" style="min-height:52px;border:0;border-radius:10px;background:#1A1A1A;color:{{p.crema}};font:inherit;font-weight:700;cursor:pointer">Apartar mi lugar en Alpha</button>
+</form>
+</sc-if>
+</div>
+
+<div id="oracion" style="flex:1 1 380px;background:#1A1A1A;color:{{p.crema}};border-radius:16px;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:60px;line-height:.9">¿Podemos orar por ti?</h2>
+<p style="margin:6px 0 0;font-size:14px;color:{{p.borde}};white-space:nowrap">{{pasoTxt}}</p>
+</div>
+<sc-if value="{{p1}}" hint-placeholder-val="{{true}}">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:500">Cuéntanos por qué quieres que oremos<textarea rows="5" style="border:1.5px solid {{p.mute}};border-radius:10px;padding:12px 14px;font:inherit;background:{{p.d3}};color:{{p.crema}};resize:vertical"></textarea></label>
+<button type="button" onClick="{{siguiente}}" style="min-height:52px;border:0;border-radius:10px;background:{{p.crema}};color:#1A1A1A;font:inherit;font-weight:700;cursor:pointer">Continuar</button>
+</sc-if>
+<sc-if value="{{p2}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<button type="button" onClick="{{togglePrivada}}" aria-pressed="{{privada}}" style="border-radius:12px;min-height:56px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;text-align:left;cursor:pointer;width:100%;background:{{pv.bg}};color:{{pv.fg}};border:1.5px solid {{pv.bd}}"><span style="font-weight:700">Que solo la lean los pastores</span><span style="font-size:14px;opacity:.85">{{privadaTxt}}</span></button>
+<button type="button" onClick="{{toggleContacto}}" aria-pressed="{{contacto}}" style="border-radius:12px;min-height:56px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:inherit;text-align:left;cursor:pointer;width:100%;background:{{ct.bg}};color:{{ct.fg}};border:1.5px solid {{ct.bd}}"><span style="font-weight:700">Quiero que me contacten</span><span style="font-size:14px;opacity:.85">{{contactoTxt}}</span></button>
+</div>
+<div style="display:flex;gap:10px"><button type="button" onClick="{{atras}}" style="flex:1;min-height:52px;border:1.5px solid {{p.mute}};border-radius:10px;background:transparent;color:{{p.crema}};font:inherit;cursor:pointer">Atrás</button><button type="button" onClick="{{siguiente}}" style="flex:2;min-height:52px;border:0;border-radius:10px;background:{{p.crema}};color:#1A1A1A;font:inherit;font-weight:700;cursor:pointer">Continuar</button></div>
+</sc-if>
+<sc-if value="{{p3}}" hint-placeholder-val="{{false}}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500">Tu nombre (opcional)<input type="text" style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.d3}};color:{{p.crema}}"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500">WhatsApp (opcional)<input type="tel" style="min-height:48px;border:1.5px solid {{p.mute}};border-radius:10px;padding:0 14px;font:inherit;background:{{p.d3}};color:{{p.crema}}"></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:{{p.suave}}"><input type="checkbox" required style="width:22px;height:22px;margin:0;flex:none">Acepto que la iglesia guarde esta petición para orar y, si lo pedí, contactarme. <a href="#aviso" style="color:{{p.crema}}">Aviso de privacidad</a></label>
+<div style="display:flex;gap:10px"><button type="button" onClick="{{atras}}" style="flex:1;min-height:52px;border:1.5px solid {{p.mute}};border-radius:10px;background:transparent;color:{{p.crema}};font:inherit;cursor:pointer">Atrás</button><button type="button" onClick="{{enviarOracion}}" style="flex:2;min-height:52px;border:0;border-radius:10px;background:{{p.crema}};color:#1A1A1A;font:inherit;font-weight:700;cursor:pointer">Enviar mi petición</button></div>
+</sc-if>
+<sc-if value="{{p4}}" hint-placeholder-val="{{false}}">
+<div role="status" style="border:1.5px solid {{p.mute}};border-radius:12px;padding:22px"><p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:36px;line-height:1">Ya estamos orando por ti</p><p style="margin:8px 0 0;color:{{p.suave}}">Tu petición llegó a los pastores. Este domingo también te esperamos. <button type="button" onClick="{{resetOracion}}" style="background:none;border:0;color:{{p.crema}};text-decoration:underline;font:inherit;cursor:pointer;padding:0">Enviar otra</button></p></div>
+</sc-if>
+</div>
+</section>
+
+<section aria-labelledby="comunidad-t" style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<h2 id="comunidad-t" class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Así nos vemos los domingos</h2>
+<a href="https://instagram.com/linajeescogido.mx" style="font-weight:500;min-height:44px;display:inline-flex;align-items:center">Más fotos en @linajeescogido.mx</a>
+</div>
+<div class="le-gal" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px;gap:10px">
+<div data-picture-slot style="filter:grayscale(1);grid-column:span 2;grid-row:span 2;background:{{p.foto}};border-radius:12px;color:{{p.texto2}};display:flex;align-items:center;justify-content:center;font-size:13px">Alabanza</div>
+<div data-picture-slot style="filter:grayscale(1);background:{{p.borde2}};border-radius:12px;color:{{p.texto2}};display:flex;align-items:center;justify-content:center;font-size:13px">Niños</div>
+<div data-picture-slot style="filter:grayscale(1);background:{{p.borde}};border-radius:12px;color:{{p.d1}};display:flex;align-items:center;justify-content:center;font-size:13px">Jóvenes</div>
+<div data-picture-slot style="filter:grayscale(1);grid-column:span 2;background:{{p.borde2}};border-radius:12px;color:{{p.texto2}};display:flex;align-items:center;justify-content:center;font-size:13px">Convivio</div>
+</div>
+</section>
+
+<section id="ubicacion" style="max-width:1200px;margin:0 auto;padding:56px 24px;display:flex;flex-wrap:wrap;gap:28px;align-items:stretch">
+<div style="flex:1 1 320px;display:flex;flex-direction:column;gap:14px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Cómo llegar</h2>
+<p style="margin:0;font-size:20px;font-weight:700;line-height:1.35">Calle Ávila Camacho #130<br>Col. La Presa, Reynosa, Tamps. 88750</p>
+<p style="margin:0;color:{{p.d1}}">[Referencia que usa la gente: "frente a…", "a una cuadra de…", dónde estacionarse.]</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="https://maps.google.com/?q=Calle%20%C3%81vila%20Camacho%20130%2C%20La%20Presa%2C%20Reynosa%2C%20Tamaulipas" style="text-decoration:none;background:#1A1A1A;color:{{p.crema}};border-radius:10px;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;font-weight:700">Abrir en Google Maps</a>
+<a href="https://waze.com/ul?q=%C3%81vila%20Camacho%20130%20Reynosa" style="text-decoration:none;border:1.5px solid #1A1A1A;border-radius:10px;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;font-weight:500">Abrir en Waze</a>
+</div>
+</div>
+<div style="flex:2 1 460px;min-height:320px;border-radius:16px;overflow:hidden;position:relative;background-color:{{p.borde2}};background-image:repeating-linear-gradient(28deg,transparent 0 46px,{{p.crema}} 46px 56px),repeating-linear-gradient(-62deg,transparent 0 70px,{{p.crema}} 70px 78px);display:flex;align-items:center;justify-content:center">
+<sc-if value="{{mapaNo}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{cargarMapa}}" style="min-height:52px;padding:0 22px;border:0;border-radius:999px;background:#1A1A1A;color:{{p.crema}};font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 20px rgba(26,26,26,.25)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5EFE6" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+Ver mapa interactivo</button>
+</sc-if>
+<sc-if value="{{mapaSi}}" hint-placeholder-val="{{false}}"><p style="margin:0;background:{{p.crema}};padding:14px 18px;border-radius:10px;font-size:15px">Aquí carga Google Maps solo cuando la persona lo pide: la página abre más rápido.</p></sc-if>
+</div>
+</section>
+
+<section id="ofrenda" style="background:#1A1A1A;color:{{p.crema}};background-image:radial-gradient(rgba({{p.rgb}},.06) 1px, transparent 1.2px);background-size:5px 5px">
+<div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 420px;display:flex;flex-direction:column;gap:12px">
+<h2 class="le-sec-h2" style="margin:0;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:72px;line-height:.9">Apoya la visión</h2>
+<p style="margin:0;font-size:18px;color:{{p.suave}};max-width:520px">Tu ofrenda ayuda a que más familias de Reynosa encuentren un lugar aquí.</p>
+</div>
+<div style="flex:0 1 420px;border:1.5px solid {{p.d5}};border-radius:14px;padding:22px 24px;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-size:14px;color:{{p.borde}}">Transferencia a [banco] · a nombre de [titular]</p>
+<p style="margin:0;font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:1px">CLABE [pendiente]</p>
+<button type="button" onClick="{{copiar}}" style="min-height:48px;border:0;border-radius:10px;background:{{p.crema}};color:#1A1A1A;font:inherit;font-weight:700;cursor:pointer">{{copiarTxt}}</button>
+<p style="margin:0;font-size:13.5px;color:{{p.borde}}">O pago con tarjeta por un enlace de Mercado Pago a nombre de la iglesia. RamosMKT no recibe el dinero.</p>
+</div>
+</div>
+</section>
+
+<footer id="aviso" style="max-width:1200px;margin:0 auto;padding:40px 24px 120px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;font-size:15px">
+<div style="display:flex;gap:14px;align-items:center"><img src="logo-oscuro.png" alt="Logo Linaje Escogido" style="width:30px;height:40px;object-fit:contain"><span>Iglesia Linaje Escogido · Reynosa, Tamaulipas</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:18px"><a href="https://www.facebook.com/profile.php?id=100070105356634">Facebook</a><a href="https://instagram.com/linajeescogido.mx">Instagram</a><a href="#aviso">Aviso de privacidad</a></div>
+<p style="margin:0;color:{{p.texto2}};font-size:14px">Sitio hecho por RamosMKT</p>
+</footer>
+
+<div class="le-barra" style="position:sticky;bottom:0;z-index:30;background:#1A1A1A;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px">
+<a href="#horarios" style="flex:1;text-decoration:none;color:{{p.crema}};min-height:48px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;border-radius:10px">Horarios</a>
+<a href="#ubicacion" style="flex:1;text-decoration:none;color:{{p.crema}};min-height:48px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;border-radius:10px">Cómo llegar</a>
+<a href="https://wa.me/?text=Hola%2C%20vi%20su%20p%C3%A1gina%20y%20quiero%20visitarlos" aria-label="Escribir por WhatsApp" style="flex:1.3;text-decoration:none;background:{{p.crema}};color:#1A1A1A;min-height:48px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border-radius:10px">WhatsApp</a>
+</div>
+
+</div>
+</template>
+<script>
+
+class DCLogic{constructor(p){this.props=p||{};this.state={};}
+setState(u){const p=typeof u==='function'?u(this.state):u;this.state=Object.assign({},this.state,p);DC.schedule();}
+forceUpdate(){DC.schedule();}}
+const DC={
+ look(path,sc){path=path.trim();if(path==='true')return true;if(path==='false')return false;if(path==='null')return null;
+  if(/^-?\d+(\.\d+)?$/.test(path))return Number(path);const q=path.match(/^['"](.*)['"]$/);if(q)return q[1];
+  const parts=path.split('.');let v=sc;for(const k of parts){if(v==null)return undefined;v=v[k];}return v;},
+ interp(str,sc){const m=str.match(/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/);if(m)return{raw:DC.look(m[1],sc)};
+  return{str:str.replace(/\{\{\s*([^}]+?)\s*\}\}/g,(_,p)=>{const v=DC.look(p,sc);return v==null?'':String(v);})};},
+ proc(node,sc){for(const c of Array.from(node.childNodes)){
+  if(c.nodeType===3){if(c.data.indexOf('{{')>-1){const r=DC.interp(c.data,sc);c.data=r.str!==undefined?r.str:(r.raw==null?'':String(r.raw));}continue;}
+  if(c.nodeType!==1)continue;const t=c.tagName.toLowerCase();
+  if(t==='sc-for'){const list=DC.look((c.getAttribute('list')||'').replace(/[{}]/g,''),sc)||[];const as=c.getAttribute('as')||'item';const f=document.createDocumentFragment();
+   list.forEach((it,i)=>{const k=c.cloneNode(true);const s2=Object.assign({},sc,{[as]:it,$index:i});DC.proc(k,s2);while(k.firstChild)f.appendChild(k.firstChild);});c.replaceWith(f);continue;}
+  if(t==='sc-if'){const v=DC.look((c.getAttribute('value')||'').replace(/[{}]/g,''),sc);if(v){DC.proc(c,sc);const f=document.createDocumentFragment();while(c.firstChild)f.appendChild(c.firstChild);c.replaceWith(f);}else c.remove();continue;}
+  for(const a of Array.from(c.attributes)){if(a.value.indexOf('{{')<0)continue;const r=DC.interp(a.value,sc);
+   if(a.name.indexOf('on')===0){c.removeAttribute(a.name);if(typeof r.raw==='function'){c._dc=c._dc||{};c._dc[a.name.slice(2)]=r.raw;}continue;}
+   const v=r.str!==undefined?r.str:r.raw;c.setAttribute(a.name,v==null?'':String(v));}
+  DC.proc(c,sc);}},
+ patch(o,n){if(o.nodeType!==n.nodeType||(o.nodeType===1&&o.tagName!==n.tagName)){o.replaceWith(n);return;}
+  if(o.nodeType===3||o.nodeType===8){if(o.data!==n.data)o.data=n.data;return;}
+  for(const a of Array.from(o.attributes))if(!n.hasAttribute(a.name))o.removeAttribute(a.name);
+  for(const a of Array.from(n.attributes))if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);
+  o._dc=n._dc;const oc=Array.from(o.childNodes),nc=Array.from(n.childNodes);
+  for(let i=0;i<nc.length;i++){if(i<oc.length)DC.patch(oc[i],nc[i]);else o.appendChild(nc[i]);}
+  for(let i=nc.length;i<oc.length;i++)oc[i].remove();},
+ build(){const k=document.getElementById('tpl').content.cloneNode(true);DC.proc(k,DC.c.renderVals());const w=document.createElement('div');w.appendChild(k);return w;},
+ render(){const n=DC.build();const app=document.getElementById('app');if(!app.firstChild){while(n.firstChild)app.appendChild(n.firstChild);}else DC.patch(app,Object.assign(n,{id:'app'}));},
+ schedule(){if(DC.p)return;DC.p=requestAnimationFrame(()=>{DC.p=0;DC.render();});},
+ start(C,props){DC.c=new C(props);DC.render();['click','submit','input','change'].forEach(ty=>document.addEventListener(ty,e=>{let el=e.target;while(el&&el!==document){if(el._dc&&el._dc[ty]){el._dc[ty](e);break;}el=el.parentNode;}}));if(DC.c.componentDidMount)DC.c.componentDidMount();}
+};
+
+
+class Component extends DCLogic {
+constructor(p){super(p);this.state={frase:0,ahora:Date.now(),grupo:0,menu:false,dia:0,faq:0,paso:1,privada:true,contacto:false,alpha:false,mapa:false,copiado:false,pv:false,pvCuando:0,pvCon:0};}
+componentDidMount(){
+const calma=typeof window!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!calma)this.t1=setInterval(()=>this.setState(s=>({frase:(s.frase+1)%4})),2600);
+this.t2=setInterval(()=>this.setState({ahora:Date.now()}),30000);
+}
+componentWillUnmount(){clearInterval(this.t1);clearInterval(this.t2);}
+renderVals() {
+const s=this.state;
+const ac=this.props.acento ?? '#7A2318';
+const gris=this.props.paleta==='Grises y negro';
+const p=gris?{crema:'#D6D6D3',papel:'#E4E4E1',papel2:'#ECECEA',borde:'#ADADA9',borde2:'#C0C0BC',suave:'#C8C8C4',suave2:'#CCCCC8',texto2:'#474747',rgb:'214,214,211',foto:'#BDBDB9',d1:'#3A3A3A',d2:'#2C2C2C',d3:'#262626',d4:'#232323',d5:'#4A4A4A',d6:'#363636',mute:'#8E8E8E'}:{crema:'#F5EFE6',papel:'#FBF8F3',papel2:'#FFFDF9',borde:'#CFC3B0',borde2:'#E2D8C8',suave:'#E9E0D2',suave2:'#EDE4D6',texto2:'#5A544C',rgb:'245,239,230',foto:'#D9CDBB',d1:'#3D3832',d2:'#2E2A26',d3:'#26231F',d4:'#24211E',d5:'#4A443D',d6:'#3A3530',mute:'#8C8273'};
+const vivo={'#7A2318':'#D9542F','#55633A':'#9AAE6B','#3F5F6E':'#7FA3B5','#3A3A3A':'#D6D6D6'}[String(ac).toUpperCase()]||ac;
+const mix=(h,t)=>{const n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255],b=gris?[214,214,211]:[245,239,230];return 'rgb('+c.map((v,i)=>Math.round(v*t+b[i]*(1-t))).join(',')+')';};
+const G=[
+{nombre:'Jóvenes',para:'De 15 a 25 años',desc:'Alabanza, una palabra directa y tiempo para convivir. Si es tu primera vez, alguien te va a estar esperando en la entrada.',cuando:'Viernes 8:00 PM',donde:'En la iglesia',cta:'Quiero ir el viernes'},
+{nombre:'Niños',para:'De 3 a 11 años, durante el servicio del domingo',desc:'Clase bíblica por edades con maestros de la iglesia mientras los papás están en el servicio.',cuando:'Domingo, en el servicio',donde:'Salón de niños',cta:'Tengo dudas sobre niños'},
+{nombre:'Mujeres',para:'Para todas las mujeres de la iglesia y sus amigas',desc:'Estudio, oración y café una vez al mes.',cuando:'[Día y hora]',donde:'[Lugar]',cta:'Quiero que me inviten'},
+{nombre:'Matrimonios',para:'Parejas casadas o por casarse',desc:'Encuentros para cuidar el matrimonio con consejos prácticos y la Biblia abierta.',cuando:'[Día y hora]',donde:'[Lugar]',cta:'Queremos ir'},
+{nombre:'Grupos en casa',para:'Por colonia, en Reynosa',desc:'Grupos chicos que se reúnen entre semana en casas de la iglesia. Cerca de donde vives.',cuando:'Entre semana',donde:'Casas en distintas colonias',cta:'Buscar un grupo cerca de mí'}];
+const gs=G[s.grupo];
+const H=[
+{dia:'Domingo',titulo:'Servicio general',hora:'2:30 PM',desc:'Alabanza, palabra y espacio para niños. Todos los domingos: hay un lugar para ti.'},
+{dia:'Martes',titulo:'Martes de oración',hora:'7:30 PM',desc:'Una noche para orar juntos por la iglesia, la ciudad y las peticiones que llegan por la página.'}];
+const F=[
+{q:'¿Cuánto dura el servicio?',a:'Cerca de dos horas: alabanza, palabra y un tiempo de oración al final. Puedes llegar unos minutos antes para que te ubiquemos.'},
+{q:'¿Qué hago con mis hijos?',a:'Hay un salón para niños con maestros de la iglesia durante la predicación. Los registras al llegar.'},
+{q:'¿Dónde me estaciono?',a:'[Dónde se estaciona la gente y si hay alguien que te oriente en la entrada.]'},
+{q:'¿Cómo me visto?',a:'Como te sientas cómodo. Vienen familias, jóvenes y gente que sale del trabajo.'}];
+const sel=H[s.dia];
+const card=(on)=>({bg:on?'#F5EFE6':'transparent',fg:on?'#1A1A1A':'#F5EFE6',bd:on?'#F5EFE6':'#8C8273'});
+const FR=['para ti!','para tu familia!','para tus hijos!','para tu historia!'];
+const d=new Date(s.ahora),n=new Date(d);n.setHours(14,30,0,0);n.setDate(d.getDate()+((7-d.getDay())%7));if(n<=d&&d-n>2*3600e3)n.setDate(n.getDate()+7);
+const ms=n-d,dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+const cuenta=ms<=0?'Estamos reunidos ahora mismo':dd>0?('Faltan '+dd+(dd===1?' día':' días')+' y '+hh+' h'):hh>0?('Faltan '+hh+' h y '+mm+' min'):('Empieza en '+mm+' min');
+const chip=(on)=>({bg:on?ac:'transparent',fg:on?'#F5EFE6':'#1A1A1A',bd:on?ac:'#1A1A1A'});
+const CU=['Este domingo 2:30 PM','Martes de oración','Todavía no sé'],CO=['Solo yo','En pareja','Con niños','Con amigos'];
+const SEM=[['Dom 6 dic','Parte 1 · [tema]',0],['Dom 13 dic','Parte 2 · [tema]',0],['Dom 20 dic','Parte 3 · [tema]',1],['Dom 27 dic','Parte 4 · [tema]',2]];
+const CR=[['Dios','Un solo Dios, Padre, Hijo y Espíritu Santo, que creó todo y te conoce por nombre.'],['Jesús','Murió y resucitó para darnos vida nueva. Por Él tenemos acceso a Dios.'],['El Espíritu Santo','Está presente hoy: guía, consuela y da dones a la iglesia.'],['La Biblia','Es la Palabra de Dios y la base de lo que enseñamos cada domingo.'],['La iglesia','Una familia funcional donde nadie tiene que estar solo.'],['Tu historia','Nadie llega perfecto. Ven como estás: Dios restaura.']];
+const EQ=[['Bienvenida','Eres lo primero que ve quien llega por primera vez.'],['Alabanza','Músicos y voces para el servicio del domingo.'],['Niños','Maestros y apoyo en el salón durante el servicio.'],['Medios y foto','Fotos del domingo, redes y pantallas.'],['Intercesión','Orar por las peticiones que llegan por la página.'],['Logística','Montaje, orden y café antes y después del servicio.']];
+return {
+cuenta,
+frases:FR.map((t,i)=>({t,y:i===s.frase?'0%':(i===(s.frase+3)%4?'-100%':'100%'),o:i===s.frase?1:0})),
+p,playFg:vivo==='#D6D6D6'?'#1A1A1A':'#F5EFE6',acento:ac,acentoVivo:vivo,tinte:mix(ac,.12),
+grupos:G.map((g,i)=>({nombre:g.nombre,sel:i===s.grupo,pick:()=>this.setState({grupo:i}),bg:i===s.grupo?ac:'transparent',fg:i===s.grupo?'#F5EFE6':'#1A1A1A',bd:i===s.grupo?ac:'#1A1A1A'})),
+gsel:{...gs,wa:'https://wa.me/?text='+encodeURIComponent('Hola, vi la página y me interesa el grupo de '+gs.nombre)},
+menuOpen:s.menu,
+toggleMenu:()=>this.setState({menu:!s.menu}),
+closeMenu:()=>this.setState({menu:false}),
+prox:H[0],
+dias:H.map((h,i)=>({dia:h.dia,sel:i===s.dia,pick:()=>this.setState({dia:i}),bg:i===s.dia?ac:'transparent',fg:i===s.dia?'#F5EFE6':'#1A1A1A'})),
+sel:sel,
+faqs:F.map((f,i)=>({q:f.q,a:f.a,open:s.faq===i,signo:s.faq===i?'–':'+',toggle:()=>this.setState({faq:s.faq===i?-1:i})})),
+alphaListo:s.alpha,alphaForm:!s.alpha,
+enviarAlpha:(e)=>{e.preventDefault();this.setState({alpha:true});},
+resetAlpha:()=>this.setState({alpha:false}),
+p1:s.paso===1,p2:s.paso===2,p3:s.paso===3,p4:s.paso===4,
+pasoTxt:s.paso<4?('Paso '+s.paso+' de 3'):'Enviada',
+siguiente:()=>this.setState({paso:Math.min(3,s.paso+1)}),
+atras:()=>this.setState({paso:Math.max(1,s.paso-1)}),
+enviarOracion:()=>this.setState({paso:4}),
+resetOracion:()=>this.setState({paso:1}),
+privada:s.privada,contacto:s.contacto,
+togglePrivada:()=>this.setState({privada:!s.privada}),
+toggleContacto:()=>this.setState({contacto:!s.contacto}),
+pv:card(s.privada),ct:card(s.contacto),
+privadaTxt:s.privada?'Sí: no la verá el equipo de intercesión':'No: la verá también el equipo de intercesión',
+contactoTxt:s.contacto?'Sí: te escribimos por WhatsApp':'No: solo oramos por ti',
+mapaNo:!s.mapa,mapaSi:s.mapa,cargarMapa:()=>this.setState({mapa:true}),
+copiar:()=>this.setState({copiado:true}),
+copiarTxt:s.copiado?'CLABE copiada':'Copiar CLABE',
+pvListo:s.pv,pvForm:!s.pv,
+pvEnviar:(e)=>{e.preventDefault();this.setState({pv:true});},
+pvReset:()=>this.setState({pv:false}),
+pvCuandoOps:CU.map((t,i)=>({t,sel:i===s.pvCuando,pick:()=>this.setState({pvCuando:i}),...chip(i===s.pvCuando)})),
+pvConOps:CO.map((t,i)=>({t,sel:i===s.pvCon,pick:()=>this.setState({pvCon:i}),...chip(i===s.pvCon)})),
+pvNinos:s.pvCon===2,
+pvResumen:s.pvCuando===2?'Cuando estés listo, aquí estamos. Te escribimos para resolver tus dudas.':('Te vemos el '+(s.pvCuando===0?'domingo a las 2:30 PM':'martes a las 7:30 PM')+(s.pvCon===2?'. Ya apartamos lugar para tus hijos.':'.')),
+pasosVisita:[{n:1,t:'Llegas',d:'Alguien del equipo de bienvenida te recibe en la entrada y te ubica.'},{n:2,t:'Te sientes en casa',d:'Alabanza, una palabra clara y, si vienes con niños, ellos tienen su propio salón.'},{n:3,t:'Conoces a los pastores',d:'Al final te presentamos con ellos. Sin presión y sin pasar al frente.'}],
+semanas:SEM.map(([fecha,tema,e])=>({fecha,tema,tag:['Ya pasó','Este domingo','Próximo'][e],op:e===0?.55:1,bg:e===1?ac:'transparent',fg:e===1?'#F5EFE6':'#1A1A1A'})),
+creencias:CR.map(([t,d],i)=>({n:'0'+(i+1),t,d})),
+equipos:EQ.map(([t,d])=>({t,d,wa:'https://wa.me/?text='+encodeURIComponent('Hola, me gustaría servir en el equipo de '+t)}))
+};
+}
+}
+
+DC.start(Component,{paleta:'Grises y negro',acento:'#7A2318'});
+</script>
+</body>
+</html>
